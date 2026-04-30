@@ -1,0 +1,1611 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Recetario Terapéutico Sin Gluten (Celiaquía) - 3 días / 15 recetas</title>
+  <meta name="description" content="Recetario 3 días (15 recetas) para celiaquía con tablas nutricionales por ingrediente, marcas GF en Guatemala, tips y guía." />
+  <style>
+    :root{
+      --bg: #fbfbfe;
+      --card: rgba(255,255,255,.78);
+      --card2: rgba(255,255,255,.92);
+      --text: #1f2330;
+      --muted: #5c6376;
+      --border: rgba(30, 35, 48, .10);
+      --shadow: 0 10px 30px rgba(17, 24, 39, .08);
+      --shadow2: 0 14px 40px rgba(17, 24, 39, .10);
+      --radius: 18px;
+      --radius2: 26px;
+
+      /* Pastel palette */
+      --p1: #F7DDE2; /* blush */
+      --p2: #DCEBFA; /* baby blue */
+      --p3: #E7F6E7; /* mint */
+      --p4: #FFF2CC; /* butter */
+      --p5: #EFE6FF; /* lavender */
+      --accent: #7C5CFF;
+      --accent2: #FF6B8B;
+
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: var(--sans);
+      color: var(--text);
+      background: radial-gradient(1200px 600px at 15% 10%, var(--p2), transparent 60%),
+                  radial-gradient(1200px 600px at 85% 15%, var(--p1), transparent 60%),
+                  radial-gradient(1200px 600px at 30% 90%, var(--p3), transparent 55%),
+                  radial-gradient(1200px 600px at 80% 85%, var(--p5), transparent 55%),
+                  linear-gradient(180deg, #ffffff, var(--bg));
+      background-attachment: fixed;
+    }
+
+    a{ color: inherit; text-decoration: none; }
+    a:hover{ text-decoration: underline; }
+
+    .wrap{
+      width: min(1100px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 18px 0 60px;
+    }
+
+    .topbar{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(255,255,255,.88), rgba(255,255,255,.65));
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner{
+      width: min(1100px, calc(100% - 32px));
+      margin: 0 auto;
+      display:flex;
+      gap: 12px;
+      align-items:center;
+      justify-content:space-between;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      min-width: 240px;
+      flex: 1 1 260px;
+    }
+    .logo{
+      width: 38px; height: 38px;
+      border-radius: 12px;
+      background:
+        radial-gradient(18px 18px at 30% 30%, rgba(255,255,255,.85), transparent 55%),
+        linear-gradient(135deg, var(--p1), var(--p2));
+      border: 1px solid rgba(0,0,0,.05);
+      box-shadow: 0 8px 18px rgba(0,0,0,.06);
+      flex: 0 0 auto;
+    }
+    .brand h1{
+      font-size: 14px;
+      margin: 0;
+      line-height: 1.1;
+      letter-spacing: .2px;
+    }
+    .brand p{
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    nav{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      flex: 2 1 300px;
+    }
+    .navlink{
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(0,0,0,.06);
+      background: rgba(255,255,255,.70);
+      transition: transform .12s ease, background .12s ease;
+      font-size: 13px;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .navlink:hover{ transform: translateY(-1px); background: rgba(255,255,255,.92); }
+
+    .actions{
+      display:flex;
+      gap: 8px;
+      align-items:center;
+      justify-content:flex-end;
+      min-width: 240px;
+      flex: 1 1 240px;
+    }
+
+    .btn{
+      appearance:none;
+      border: 1px solid rgba(0,0,0,.08);
+      background: rgba(255,255,255,.80);
+      border-radius: 999px;
+      padding: 9px 12px;
+      font-size: 13px;
+      cursor:pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,.06);
+      transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      user-select:none;
+      white-space: nowrap;
+    }
+    .btn:hover{ transform: translateY(-1px); box-shadow: var(--shadow2); background: rgba(255,255,255,.95); }
+    .btn:active{ transform: translateY(0px); }
+    .btn.primary{
+      border-color: rgba(124, 92, 255, .25);
+      background: linear-gradient(135deg, rgba(124,92,255,.15), rgba(255,107,139,.12));
+    }
+    .btn.small{ padding: 7px 10px; font-size: 12px; }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(0,0,0,.08);
+      background: rgba(255,255,255,.75);
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    section{ scroll-margin-top: 92px; }
+    .hero{
+      margin: 22px 0 14px;
+      display:grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+    .card{
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+    }
+    .card-inner{ padding: 16px 16px; }
+    .hero h2{
+      margin: 0 0 8px;
+      font-size: 22px;
+      letter-spacing: .2px;
+    }
+    .hero p{
+      margin: 0 0 10px;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
+    .hero-right{
+      display:flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mini{
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 12px 12px;
+    }
+    .mini h3{
+      margin: 0 0 6px;
+      font-size: 14px;
+    }
+    .mini ul{ margin: 0; padding-left: 18px; color: var(--muted); font-size: 13px; line-height: 1.4; }
+    .mini li{ margin: 4px 0; }
+
+    .grid-2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .grid-3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .section-title{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap: 10px;
+      margin-top: 26px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .section-title h2{
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: .2px;
+    }
+    .section-title p{
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .kbox{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .k{
+      padding: 12px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(0,0,0,.06);
+      background: rgba(255,255,255,.72);
+    }
+    .k h3{ margin: 0 0 8px; font-size: 14px; }
+    .k p, .k li{
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .k ul{ margin: 8px 0 0; padding-left: 18px; }
+
+    .filters{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items:flex-end;
+      justify-content:space-between;
+      margin: 12px 0 10px;
+    }
+    .filters .left, .filters .right{
+      display:flex; gap: 10px; flex-wrap: wrap; align-items:flex-end;
+    }
+    .field{
+      display:flex; flex-direction: column; gap: 6px;
+    }
+    label{
+      font-size: 12px;
+      color: var(--muted);
+      padding-left: 6px;
+    }
+    select, input[type="search"]{
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(0,0,0,.10);
+      background: rgba(255,255,255,.82);
+      font-size: 13px;
+      outline: none;
+      min-width: 160px;
+    }
+    input[type="search"]{ min-width: 220px; }
+    select:focus, input[type="search"]:focus{
+      box-shadow: 0 0 0 4px rgba(124,92,255,.10);
+      border-color: rgba(124,92,255,.30);
+    }
+
+    .chips{ display:flex; gap: 8px; flex-wrap: wrap; }
+    .chip{
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.75);
+      border: 1px solid rgba(0,0,0,.08);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .recipes{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 10px;
+    }
+    .recipe{
+      overflow: hidden;
+    }
+    .recipe-header{
+      position: relative;
+      height: 170px;
+      background: linear-gradient(135deg, rgba(247,221,226,.75), rgba(220,235,250,.75));
+      border-bottom: 1px solid var(--border);
+    }
+    .recipe-header img{
+      width:100%;
+      height:100%;
+      object-fit: cover;
+      display:block;
+      filter: saturate(1.05) contrast(1.02);
+    }
+    .recipe-header .overlay{
+      position:absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,.0), rgba(255,255,255,.78));
+    }
+    .recipe-header .badgeRow{
+      position:absolute;
+      top: 10px; left: 10px;
+      display:flex; gap: 8px; flex-wrap: wrap;
+    }
+    .badge{
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.82);
+      border: 1px solid rgba(0,0,0,.08);
+      font-size: 12px;
+      color: var(--muted);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      white-space: nowrap;
+    }
+    .badge strong{ color: var(--text); font-weight: 650; }
+
+    .recipe-header .titleWrap{
+      position:absolute;
+      left: 12px; right: 12px; bottom: 12px;
+    }
+    .recipe-header h3{
+      margin: 0 0 4px;
+      font-size: 16px;
+      letter-spacing: .2px;
+      text-shadow: 0 1px 0 rgba(255,255,255,.65);
+    }
+    .recipe-header p{
+      margin: 0;
+      font-size: 13px;
+      color: rgba(31,35,48,.78);
+      line-height: 1.25;
+    }
+
+    .recipe-body{ padding: 12px 14px 14px; }
+
+    details{
+      border-radius: 14px;
+      border: 1px solid rgba(0,0,0,.08);
+      background: rgba(255,255,255,.70);
+      padding: 10px 10px;
+      margin-top: 10px;
+    }
+    details[open]{ background: rgba(255,255,255,.86); }
+    summary{
+      cursor:pointer;
+      font-size: 13px;
+      color: var(--text);
+      font-weight: 600;
+      list-style: none;
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    summary::-webkit-details-marker{ display:none; }
+    .sumHint{ font-size: 12px; color: var(--muted); font-weight: 500; }
+
+    .list{
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .list li{ margin: 6px 0; }
+
+    table{
+      width:100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      overflow:hidden;
+      border-radius: 14px;
+      border: 1px solid rgba(0,0,0,.10);
+      margin-top: 10px;
+      background: rgba(255,255,255,.90);
+    }
+    th, td{
+      padding: 10px 10px;
+      font-size: 12.5px;
+      border-bottom: 1px solid rgba(0,0,0,.08);
+      vertical-align: top;
+    }
+    th{
+      text-align:left;
+      color: rgba(31,35,48,.82);
+      background: linear-gradient(135deg, rgba(220,235,250,.60), rgba(247,221,226,.55));
+      font-weight: 700;
+      letter-spacing: .2px;
+    }
+    tr:last-child td{ border-bottom:none; }
+    td.num{ text-align:right; font-variant-numeric: tabular-nums; }
+    td.mono{ font-family: var(--mono); font-size: 12px; color: rgba(31,35,48,.72); }
+    .tfoot{
+      background: linear-gradient(135deg, rgba(231,246,231,.70), rgba(255,242,204,.55));
+      font-weight: 750;
+    }
+    .totals-inline{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      align-items:center;
+      justify-content: flex-start;
+    }
+    .stat{
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.78);
+      border: 1px solid rgba(0,0,0,.08);
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .stat strong{ color: var(--text); }
+
+    .brands{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .brand-card{
+      padding: 14px;
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.76);
+      border: 1px solid rgba(0,0,0,.08);
+      box-shadow: var(--shadow);
+      display:flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow:hidden;
+      position: relative;
+    }
+    .brand-card:before{
+      content:"";
+      position:absolute;
+      inset:-60px -60px auto auto;
+      width: 160px; height: 160px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.85), transparent 60%),
+                  linear-gradient(135deg, var(--p5), var(--p2));
+      border-radius: 999px;
+      opacity: .75;
+      transform: rotate(15deg);
+    }
+    .brand-head{
+      display:flex;
+      align-items:flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+    .brand-name{
+      font-weight: 800;
+      letter-spacing: .2px;
+      margin: 0;
+      font-size: 14px;
+    }
+    .brand-cat{
+      margin: 0;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.3;
+    }
+    .brand-body{
+      position: relative;
+      z-index: 1;
+      display:flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .tagRow{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag{
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.75);
+      border: 1px solid rgba(0,0,0,.08);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .brand-body .small{
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .dayTotals{
+      margin-top: 14px;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .dayCard{
+      padding: 14px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(0,0,0,.08);
+      background: rgba(255,255,255,.76);
+      box-shadow: var(--shadow);
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items:center;
+      justify-content: space-between;
+    }
+    .dayCard h3{
+      margin: 0;
+      font-size: 14px;
+      letter-spacing: .2px;
+    }
+    .dayCard .stats{ display:flex; gap: 8px; flex-wrap: wrap; justify-content:flex-end; }
+
+    footer{
+      margin-top: 26px;
+      padding: 14px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(0,0,0,.08);
+      background: rgba(255,255,255,.70);
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    @media print{
+      .topbar, .filters, .actions, .btn, .navlink { display:none !important; }
+      body{ background: #fff !important; }
+      .wrap{ width: 100% !important; margin: 0; padding: 0; }
+      .card, .mini, details, .brand-card, .dayCard { box-shadow:none !important; }
+      .recipes{ grid-template-columns: 1fr !important; }
+      .brands{ grid-template-columns: 1fr 1fr !important; }
+      section{ break-inside: avoid; }
+      .recipe{ break-inside: avoid; }
+      a{ text-decoration:none !important; }
+    }
+
+    @media (max-width: 980px){
+      .hero{ grid-template-columns: 1fr; }
+      .grid-2{ grid-template-columns: 1fr; }
+      .brands{ grid-template-columns: repeat(2, 1fr); }
+      .recipes{ grid-template-columns: 1fr; }
+      .actions{ justify-content:flex-start; }
+      nav{ justify-content:flex-start; }
+    }
+    @media (max-width: 520px){
+      .brands{ grid-template-columns: 1fr; }
+      input[type="search"]{ min-width: 180px; }
+      .actions{ min-width: unset; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1 id="siteTitle">Recetario Sin Gluten</h1>
+          <p id="siteSubtitle">Celiaquía • 3 días • 15 recetas • Tablas nutricionales</p>
+        </div>
+      </div>
+
+      <nav aria-label="Navegación">
+        <a class="navlink" href="#celiaquia">Celiaquía</a>
+        <a class="navlink" href="#tips">Tips de compra</a>
+        <a class="navlink" href="#marcas">Marcas GT</a>
+        <a class="navlink" href="#recetas">Recetas</a>
+      </nav>
+
+      <div class="actions">
+        <button class="btn primary" id="printAllBtn" title="Imprimir toda la página">🖨️ Imprimir</button>
+        <span class="pill" id="countPill">—</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="hero" aria-label="Introducción">
+      <div class="card">
+        <div class="card-inner">
+          <h2>Recetario terapéutico <span style="color:var(--accent2)">sin gluten</span> para celiaquía</h2>
+          <p>
+            Esta guía está diseñada para una alimentación <b>100% libre de gluten</b> y pensada para facilitar variedad gastronómica,
+            manteniendo porciones por <b>sistema de intercambios</b> y presentando el <b>cálculo nutricional por ingrediente</b>.
+          </p>
+          <div class="chips" id="exchangeChips"></div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="mini">
+          <h3>Cómo usar esta web</h3>
+          <ul>
+            <li>Filtra por <b>día</b> y <b>tiempo de comida</b>.</li>
+            <li>Busca por nombre o palabra clave.</li>
+            <li>Abre cada receta para ver procedimiento y tabla nutricional.</li>
+            <li>Usa “Imprimir receta” para una hoja limpia.</li>
+          </ul>
+        </div>
+        <div class="mini">
+          <h3>Nota de seguridad</h3>
+          <ul>
+            <li>Evita <b>contaminación cruzada</b>: tablas, tostador, freidoras y utensilios.</li>
+            <li>Revisa etiquetas: trigo/cebada/centeno y derivados.</li>
+            <li>Prefiere productos con sello <b>“gluten free / sin gluten”</b>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="celiaquia" aria-label="Celiaquía">
+      <div class="section-title">
+        <div>
+          <h2>¿Qué es la celiaquía?</h2>
+          <p>Guía breve, clara y práctica</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-inner">
+            <div class="kbox">
+              <div class="k">
+                <h3>Definición</h3>
+                <p>
+                  La celiaquía es una condición en la que el sistema inmune reacciona al <b>gluten</b> y puede causar daño en el
+                  intestino delgado, afectando la absorción de nutrientes. El tratamiento es una <b>dieta libre de gluten de por vida</b>.
+                </p>
+              </div>
+              <div class="k">
+                <h3>Gluten: ¿dónde está?</h3>
+                <p>Principalmente en:</p>
+                <ul>
+                  <li>Trigo (y derivados), cebada, centeno.</li>
+                  <li>Harinas, empanizados, salsas espesadas, caldos, embutidos con aditivos.</li>
+                  <li>Alimentos “contaminados” por contacto en cocina.</li>
+                </ul>
+              </div>
+              <div class="k">
+                <h3>Contaminación cruzada</h3>
+                <ul>
+                  <li>Usa tabla, cuchillos y tostador exclusivos o bien higienizados.</li>
+                  <li>No uses freidoras/aceites compartidos con empanizados.</li>
+                  <li>Separa harina/pan con gluten de tus alimentos sin gluten.</li>
+                </ul>
+              </div>
+              <div class="k">
+                <h3>Etiquetas</h3>
+                <ul>
+                  <li>Busca “<b>sin gluten / gluten free</b>”.</li>
+                  <li>Ojo con: “almidón modificado”, “malta”, “saborizantes”, “harinas”.</li>
+                  <li>Si no es claro, mejor no comprar.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-inner">
+            <h2 style="font-size:16px;margin:0 0 10px;">Intercambios por tiempo de comida</h2>
+            <p style="margin:0 0 12px;color:var(--muted);font-size:13px;line-height:1.45;">
+              Estas porciones guían el recetario. Cada receta ya viene estructurada para cumplir los intercambios asignados según el tiempo.
+            </p>
+            <div id="rulesTable"></div>
+            <div style="margin-top:10px;">
+              <span class="pill">💡 Tip</span>
+              <span style="color:var(--muted);font-size:13px;line-height:1.45;">
+                Mantén los “extras diarios” (grasas/azúcares) como add-ons sin romper los intercambios del tiempo principal.
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tips" aria-label="Tips de compra">
+      <div class="section-title">
+        <div>
+          <h2>Tips de compra sin gluten</h2>
+          <p>Checklist mental para supermercado y cocina</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-inner">
+          <div class="grid-3">
+            <div class="k">
+              <h3>✅ Qué buscar</h3>
+              <ul>
+                <li>Sello “sin gluten / gluten free”.</li>
+                <li>Ingredientes simples: maíz, arroz, quinoa, papa, yuca.</li>
+                <li>Marcas confiables y listados claros.</li>
+              </ul>
+            </div>
+            <div class="k">
+              <h3>⚠️ Qué evitar</h3>
+              <ul>
+                <li>Trigo, cebada, centeno (y sus derivados).</li>
+                <li>Empanizados, salsas espesas, caldos no certificados.</li>
+                <li>Productos sin etiquetado claro.</li>
+              </ul>
+            </div>
+            <div class="k">
+              <h3>🧽 En casa</h3>
+              <ul>
+                <li>Zona/estante GF separado.</li>
+                <li>Utensilios dedicados o higienización estricta.</li>
+                <li>No compartir aceite/freidora.</li>
+              </ul>
+            </div>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <button class="btn" onclick="window.print()">🖨️ Imprimir checklist</button>
+            <span class="pill">🔎 Revisa: aditivos / harinas / malta / “almidón”</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="marcas" aria-label="Marcas Guatemala">
+      <div class="section-title">
+        <div>
+          <h2>Marcas Gluten Free en Guatemala</h2>
+          <p>Tarjetas con dónde encontrarlas</p>
+        </div>
+        <div class="field">
+          <label for="storeFilter">Filtrar por tienda</label>
+          <select id="storeFilter">
+            <option value="__all__">Todas</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="brands" id="brandsGrid"></div>
+    </section>
+
+    <section id="recetas" aria-label="Recetas">
+      <div class="section-title">
+        <div>
+          <h2>Recetas (3 días)</h2>
+          <p>Filtra por día/tiempo y busca por nombre</p>
+        </div>
+      </div>
+
+      <div class="filters">
+        <div class="left">
+          <div class="field">
+            <label for="dayFilter">Día</label>
+            <select id="dayFilter">
+              <option value="__all__">Todos</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="mealFilter">Tiempo de comida</label>
+            <select id="mealFilter">
+              <option value="__all__">Todos</option>
+              <option value="desayuno">Desayuno</option>
+              <option value="refaccionAM">Refacción AM</option>
+              <option value="almuerzo">Almuerzo</option>
+              <option value="refaccionPM">Refacción PM</option>
+              <option value="cena">Cena</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="searchBox">Buscar</label>
+            <input id="searchBox" type="search" placeholder="Ej. pollo, mango, tacos…" />
+          </div>
+        </div>
+        <div class="right">
+          <button class="btn primary" id="expandAllBtn" title="Expandir/contraer detalles">🧾 Expandir todo</button>
+          <button class="btn" id="resetBtn" title="Limpiar filtros">↺ Reset</button>
+        </div>
+      </div>
+
+      <div class="dayTotals" id="dayTotals"></div>
+      <div class="recipes" id="recipesGrid"></div>
+    </section>
+
+    <footer>
+      <b>Seguridad celiaquía:</b> Esta web es educativa. Revisa etiquetas, evita contaminación cruzada y prioriza productos certificados “sin gluten”.
+      Si hay dudas clínicas o síntomas persistentes, consulta a tu equipo de salud.
+    </footer>
+  </div>
+
+  <script>
+    const DATA = {
+      "meta": {
+        "title": "Recetario Terapéutico Sin Gluten (Celiaquía) - 3 días / 15 recetas",
+        "style": {
+          "palette": ["#F7DDE2", "#DCEBFA", "#E7F6E7", "#FFF2CC", "#EFE6FF"],
+          "font": "system-ui"
+        },
+        "exchangeSystem": "Sistema Digital de Alimentos (Intercambios)",
+        "rulesByMeal": {
+          "desayuno": { "proteina": 1, "lacteos_1pct": 1, "fruta": 1, "cereal": 2 },
+          "refaccionAM": { "fruta": 1 },
+          "almuerzo": { "vegetales": 3, "cereal": 2, "proteina_magra": 4 },
+          "refaccionPM": { "fruta": 1, "cereal": 1 },
+          "cena": { "vegetales": 2, "fruta": 1, "cereal": 1, "proteina_magra": 3 }
+        }
+      },
+      "brandsGT": [
+        {
+          "brand": "Schär",
+          "category": "Pan / galletas sin gluten",
+          "where": ["Walmart Guatemala (online)", "Paiz (online)", "La Torre (online)"],
+          "evidence": ["Walmart Guatemala tiene categoría Schär", "Paiz tiene catálogo Schär", "La Torre vende pan Schär"]
+        },
+        {
+          "brand": "Maseca (Harina de maíz sin gluten)",
+          "category": "Harina/masa para tortillas (maíz)",
+          "where": ["La Torre (online)"],
+          "evidence": ["La Torre lista Harina Maíz Sin Gluten Maseca"]
+        },
+        {
+          "brand": "Roma (Pasta sin gluten)",
+          "category": "Pasta sin gluten",
+          "where": ["La Torre (online)"],
+          "evidence": ["La Torre lista Pasta Espagueti Sin Gluten Roma"]
+        },
+        {
+          "brand": "Bob's Red Mill (línea gluten free)",
+          "category": "Harinas / avena certificada GF / mezclas",
+          "where": ["Pacifiko.com (Guatemala)", "La Torre (algunas harinas)"],
+          "evidence": ["Pacifiko lista Bob's Red Mill en Guatemala", "La Torre lista harina Bob's Red Mill"]
+        },
+        {
+          "brand": "Nature’s Heart",
+          "category": "Bebidas vegetales (útiles si hay intolerancia transitoria a lactosa)",
+          "where": ["Walmart Guatemala (online)", "Paiz (online)", "Maxi Despensa (online)"],
+          "evidence": ["Walmart lista Nature's Heart", "Paiz lista Nature's Heart", "Maxi Despensa lista Nature's Heart"]
+        },
+        {
+          "brand": "Tivoli (sin gluten)",
+          "category": "Galletas sin gluten",
+          "where": ["La Torre (online)"],
+          "evidence": ["La Torre lista Galleta Tivoli Sin Gluten"]
+        }
+      ],
+      "nutritionDB_per100g": {
+        "tortilla_maiz": { "kcal": 218, "carbs_g": 44.6, "protein_g": 5.7, "fat_g": 2.9, "source": "USDA/MyFoodData tortilla corn 100g" },
+        "arroz_cocido": { "kcal": 129, "carbs_g": 28.2, "protein_g": 2.7, "fat_g": 0.3, "source": "USDA/MyFoodData arroz blanco cocido 100g" },
+        "quinoa_cocida": { "kcal": 120.0, "carbs_g": 21.3, "protein_g": 4.38, "fat_g": 1.95, "source": "MyFoodData quinoa cooked 100g" },
+        "palomitas_aire": { "kcal": 387, "carbs_g": 77.8, "protein_g": 12.9, "fat_g": 4.5, "source": "MyFoodData popcorn air-popped 100g" },
+        "leche_1pct": { "kcal": 42.01, "carbs_g": 5.0, "protein_g": 3.36, "fat_g": 0.96, "source": "MyFoodData milk 1% 100g" },
+
+        "huevo_cocido": { "kcal": 155, "carbs_g": 1.1, "protein_g": 12.6, "fat_g": 10.6, "source": "MyFoodData hard-boiled egg 100g" },
+        "pollo_pechuga_asada": { "kcal": 165, "carbs_g": 0.0, "protein_g": 31.0, "fat_g": 3.6, "source": "USDA chicken breast roasted 100g" },
+        "pescado_filete": { "kcal": 128, "carbs_g": 0.0, "protein_g": 26.0, "fat_g": 2.7, "source": "USDA pescado blanco cocido 100g" },
+        "salmon_cocido": { "kcal": 234, "carbs_g": 0.0, "protein_g": 25.0, "fat_g": 14.0, "source": "MyFoodData salmon cooked 100g" },
+        "pavo_asado": { "kcal": 147.06, "carbs_g": 0.0, "protein_g": 30.12, "fat_g": 2.06, "source": "MyFoodData turkey breast roasted 100g" },
+
+        "papaya": { "kcal": 42.5, "carbs_g": 10.75, "protein_g": 0.48, "fat_g": 0.25, "source": "MyFoodData papaya 100g" },
+        "mandarina": { "kcal": 62, "carbs_g": 13.4, "protein_g": 1.0, "fat_g": 0.46, "source": "MyFoodData mandarin 100g" },
+        "mango": { "kcal": 60, "carbs_g": 15.0, "protein_g": 0.82, "fat_g": 0.38, "source": "MyFoodData mango 100g" },
+        "pina": { "kcal": 60, "carbs_g": 14.1, "protein_g": 0.46, "fat_g": 0.21, "source": "MyFoodData pineapple 100g" },
+        "manzana": { "kcal": 59, "carbs_g": 14.1, "protein_g": 0.27, "fat_g": 0.14, "source": "MyFoodData apple 100g" },
+        "sandia": { "kcal": 30.33, "carbs_g": 7.54, "protein_g": 0.61, "fat_g": 0.15, "source": "MyFoodData watermelon 100g" },
+        "fresa": { "kcal": 36, "carbs_g": 8.0, "protein_g": 0.64, "fat_g": 0.22, "source": "MyFoodData strawberries 100g" },
+
+        "lechuga_romana": { "kcal": 17, "carbs_g": 3.29, "protein_g": 1.23, "fat_g": 0.3, "source": "USDA romaine lettuce 100g" },
+        "pepino": { "kcal": 16, "carbs_g": 3.0, "protein_g": 0.59, "fat_g": 0.19, "source": "Standard cucumber 100g" },
+        "tomate": { "kcal": 20, "carbs_g": 4.05, "protein_g": 0.8, "fat_g": 0.3, "source": "MyFoodData tomato 100g" },
+        "cebolla": { "kcal": 35, "carbs_g": 7.7, "protein_g": 0.89, "fat_g": 0.13, "source": "MyFoodData onion 100g" },
+        "pimiento_rojo": { "kcal": 31, "carbs_g": 6.7, "protein_g": 0.9, "fat_g": 0.13, "source": "MyFoodData bell pepper 100g" },
+        "espinaca_cocida": { "kcal": 33, "carbs_g": 3.1, "protein_g": 3.4, "fat_g": 0.71, "source": "MyFoodData cooked spinach 100g" },
+        "brocoli_cocido": { "kcal": 41, "carbs_g": 6.5, "protein_g": 2.7, "fat_g": 0.35, "source": "MyFoodData cooked broccoli 100g" }
+      },
+      "recipes": [
+        {
+          "day": 1,
+          "meal": "desayuno",
+          "title": "Tacos suaves de huevo con papaya fresca",
+          "description": "Desayuno clásico, suave y sin gluten, con tortillas de maíz y fruta fresca.",
+          "exchanges": { "proteina": 1, "lacteos_1pct": 1, "fruta": 1, "cereal": 2 },
+          "ingredients": [
+            { "key": "tortilla_maiz", "name": "Tortilla de maíz", "grams": 60 },
+            { "key": "huevo_cocido", "name": "Huevo cocido (rebanado)", "grams": 44 },
+            { "key": "papaya", "name": "Papaya", "grams": 150 },
+            { "key": "leche_1pct", "name": "Leche 1% grasa", "grams": 250 }
+          ],
+          "procedure": [
+            "Calienta las tortillas en comal 30–40 segundos por lado.",
+            "Rebana el huevo cocido y arma los tacos.",
+            "Sirve con papaya fresca al lado.",
+            "Acompaña con 250 ml de leche 1%."
+          ],
+          "imageKeyword": "corn tortillas egg breakfast papaya plate"
+        },
+        {
+          "day": 1,
+          "meal": "refaccionAM",
+          "title": "Mandarina fresca",
+          "description": "Refacción rápida, hidratante y práctica.",
+          "exchanges": { "fruta": 1 },
+          "ingredients": [{ "key": "mandarina", "name": "Mandarina", "grams": 128 }],
+          "procedure": ["Lava, pela y consume."],
+          "imageKeyword": "mandarin oranges bowl pastel"
+        },
+        {
+          "day": 1,
+          "meal": "almuerzo",
+          "title": "Bowl de pollo a la plancha con arroz y ensalada crujiente",
+          "description": "Plato completo: proteína magra + arroz + ensalada fresca (3 vegetales).",
+          "exchanges": { "vegetales": 3, "cereal": 2, "proteina_magra": 4 },
+          "ingredients": [
+            { "key": "pollo_pechuga_asada", "name": "Pechuga de pollo asada", "grams": 120 },
+            { "key": "arroz_cocido", "name": "Arroz blanco cocido", "grams": 100 },
+            { "key": "lechuga_romana", "name": "Lechuga romana", "grams": 135 },
+            { "key": "pepino", "name": "Pepino con cáscara", "grams": 104 },
+            { "key": "tomate", "name": "Tomate", "grams": 102 }
+          ],
+          "procedure": [
+            "Asa la pechuga en sartén antiadherente (sin empanizados).",
+            "Calienta el arroz cocido.",
+            "Pica lechuga, pepino y tomate; mezcla y sirve como ensalada.",
+            "Arma el bowl: arroz al fondo, pollo en tiras encima y ensalada a un lado."
+          ],
+          "imageKeyword": "chicken rice salad bowl clean pastel"
+        },
+        {
+          "day": 1,
+          "meal": "refaccionPM",
+          "title": "Manzana + tortilla de maíz",
+          "description": "Refacción con fruta y cereal sin gluten.",
+          "exchanges": { "fruta": 1, "cereal": 1 },
+          "ingredients": [
+            { "key": "manzana", "name": "Manzana", "grams": 106 },
+            { "key": "tortilla_maiz", "name": "Tortilla de maíz", "grams": 30 }
+          ],
+          "procedure": [
+            "Lava la manzana y córtala en gajos.",
+            "Calienta la tortilla y acompaña."
+          ],
+          "imageKeyword": "apple slices tortilla snack"
+        },
+        {
+          "day": 1,
+          "meal": "cena",
+          "title": "Filete de pescado con salteado de pimientos y cebolla + piña",
+          "description": "Cena ligera y sabrosa con vegetales salteados (2) y fruta fresca.",
+          "exchanges": { "vegetales": 2, "fruta": 1, "cereal": 1, "proteina_magra": 3 },
+          "ingredients": [
+            { "key": "pescado_filete", "name": "Filete de pescado (cocido)", "grams": 120 },
+            { "key": "tortilla_maiz", "name": "Tortilla de maíz", "grams": 30 },
+            { "key": "pimiento_rojo", "name": "Pimiento rojo", "grams": 90 },
+            { "key": "cebolla", "name": "Cebolla blanca", "grams": 53 },
+            { "key": "pina", "name": "Piña", "grams": 114 }
+          ],
+          "procedure": [
+            "Saltea pimiento y cebolla en sartén antiadherente con un chorrito mínimo de agua (o la grasa del día si se usa).",
+            "Cocina el filete de pescado a la plancha con sal y limón.",
+            "Sirve con 1 tortilla de maíz y la porción de piña."
+          ],
+          "imageKeyword": "white fish sauteed peppers onions plate pineapple"
+        },
+
+        {
+          "day": 2,
+          "meal": "desayuno",
+          "title": "Bowl de quinoa con leche 1% y mango + huevo",
+          "description": "Desayuno tipo bowl: suave, fresco y fácil.",
+          "exchanges": { "proteina": 1, "lacteos_1pct": 1, "fruta": 1, "cereal": 2 },
+          "ingredients": [
+            { "key": "quinoa_cocida", "name": "Quinoa cocida", "grams": 140 },
+            { "key": "leche_1pct", "name": "Leche 1% grasa", "grams": 250 },
+            { "key": "mango", "name": "Mango", "grams": 90 },
+            { "key": "huevo_cocido", "name": "Huevo cocido", "grams": 44 }
+          ],
+          "procedure": [
+            "Coloca la quinoa cocida (tibia o fría) en un bowl.",
+            "Añade la leche 1% y el mango en cubos encima.",
+            "Acompaña con 1 huevo cocido."
+          ],
+          "imageKeyword": "quinoa bowl milk mango breakfast pastel"
+        },
+        {
+          "day": 2,
+          "meal": "refaccionAM",
+          "title": "Fresas frescas",
+          "description": "Refacción fresca.",
+          "exchanges": { "fruta": 1 },
+          "ingredients": [{ "key": "fresa", "name": "Fresas", "grams": 204 }],
+          "procedure": ["Lava, desinfecta y sirve."],
+          "imageKeyword": "strawberries bowl pastel"
+        },
+        {
+          "day": 2,
+          "meal": "almuerzo",
+          "title": "Pavo asado con quinoa y brócoli + ensalada de tomate y pepino",
+          "description": "Almuerzo alto en proteína magra y completo.",
+          "exchanges": { "vegetales": 3, "cereal": 2, "proteina_magra": 4 },
+          "ingredients": [
+            { "key": "pavo_asado", "name": "Pavo asado", "grams": 180 },
+            { "key": "quinoa_cocida", "name": "Quinoa cocida", "grams": 140 },
+            { "key": "brocoli_cocido", "name": "Brócoli cocido", "grams": 92 },
+            { "key": "tomate", "name": "Tomate", "grams": 102 },
+            { "key": "pepino", "name": "Pepino", "grams": 104 }
+          ],
+          "procedure": [
+            "Calienta el pavo y la quinoa.",
+            "Cuece brócoli al vapor y sazona con limón y sal.",
+            "Haz ensalada fresca de tomate y pepino.",
+            "Sirve: quinoa + pavo, y los vegetales al lado."
+          ],
+          "imageKeyword": "turkey quinoa broccoli salad plate pastel"
+        },
+        {
+          "day": 2,
+          "meal": "refaccionPM",
+          "title": "Sandía + palomitas al aire",
+          "description": "Refacción con fruta + cereal crujiente sin gluten.",
+          "exchanges": { "fruta": 1, "cereal": 1 },
+          "ingredients": [
+            { "key": "sandia", "name": "Sandía", "grams": 180 },
+            { "key": "palomitas_aire", "name": "Palomitas de maíz al aire", "grams": 36 }
+          ],
+          "procedure": [
+            "Sirve sandía en cubos.",
+            "Acompaña con palomitas al aire (sin mantequilla)."
+          ],
+          "imageKeyword": "watermelon cubes popcorn snack pastel"
+        },
+        {
+          "day": 2,
+          "meal": "cena",
+          "title": "Salmón a la plancha con espinaca y pimiento + arroz + mandarina",
+          "description": "Cena sabrosa con vegetales y fruta.",
+          "exchanges": { "vegetales": 2, "fruta": 1, "cereal": 1, "proteina_magra": 3 },
+          "ingredients": [
+            { "key": "salmon_cocido", "name": "Salmón cocido", "grams": 90 },
+            { "key": "arroz_cocido", "name": "Arroz cocido", "grams": 50 },
+            { "key": "espinaca_cocida", "name": "Espinaca cocida", "grams": 90 },
+            { "key": "pimiento_rojo", "name": "Pimiento rojo", "grams": 90 },
+            { "key": "mandarina", "name": "Mandarina", "grams": 128 }
+          ],
+          "procedure": [
+            "Cocina el salmón a la plancha.",
+            "Saltea/Calienta espinaca cocida y pimiento (sin harinas).",
+            "Sirve con arroz y mandarina."
+          ],
+          "imageKeyword": "salmon spinach peppers rice plate pastel"
+        },
+
+        {
+          "day": 3,
+          "meal": "desayuno",
+          "title": "Tortillas con pollo deshebrado + piña y leche",
+          "description": "Desayuno salado con toque tropical.",
+          "exchanges": { "proteina": 1, "lacteos_1pct": 1, "fruta": 1, "cereal": 2 },
+          "ingredients": [
+            { "key": "tortilla_maiz", "name": "Tortilla de maíz", "grams": 60 },
+            { "key": "pollo_pechuga_asada", "name": "Pollo cocido/deshebrado", "grams": 30 },
+            { "key": "pina", "name": "Piña", "grams": 114 },
+            { "key": "leche_1pct", "name": "Leche 1% grasa", "grams": 250 }
+          ],
+          "procedure": [
+            "Calienta tortillas.",
+            "Rellena con pollo deshebrado caliente.",
+            "Sirve con piña y leche 1%."
+          ],
+          "imageKeyword": "chicken tacos corn tortillas pineapple breakfast pastel"
+        },
+        {
+          "day": 3,
+          "meal": "refaccionAM",
+          "title": "Papaya fresca",
+          "description": "Refacción suave.",
+          "exchanges": { "fruta": 1 },
+          "ingredients": [{ "key": "papaya", "name": "Papaya", "grams": 150 }],
+          "procedure": ["Sirve papaya en cubos."],
+          "imageKeyword": "papaya bowl pastel"
+        },
+        {
+          "day": 3,
+          "meal": "almuerzo",
+          "title": "Pollo asado con arroz + ensalada triple",
+          "description": "Almuerzo clásico con montaje tipo gourmet.",
+          "exchanges": { "vegetales": 3, "cereal": 2, "proteina_magra": 4 },
+          "ingredients": [
+            { "key": "pollo_pechuga_asada", "name": "Pechuga de pollo asada", "grams": 120 },
+            { "key": "arroz_cocido", "name": "Arroz cocido", "grams": 100 },
+            { "key": "lechuga_romana", "name": "Lechuga romana", "grams": 135 },
+            { "key": "pepino", "name": "Pepino", "grams": 104 },
+            { "key": "tomate", "name": "Tomate", "grams": 102 }
+          ],
+          "procedure": [
+            "Asa el pollo y córtalo en láminas finas.",
+            "Calienta el arroz.",
+            "Monta ensalada con lechuga, pepino y tomate.",
+            "Sirve el plato."
+          ],
+          "imageKeyword": "grilled chicken rice salad plate pastel minimal"
+        },
+        {
+          "day": 3,
+          "meal": "refaccionPM",
+          "title": "Mango + tortilla",
+          "description": "Dulce y práctico.",
+          "exchanges": { "fruta": 1, "cereal": 1 },
+          "ingredients": [
+            { "key": "mango", "name": "Mango", "grams": 90 },
+            { "key": "tortilla_maiz", "name": "Tortilla de maíz", "grams": 30 }
+          ],
+          "procedure": ["Corta el mango y acompaña con tortilla caliente."],
+          "imageKeyword": "mango slices tortilla snack pastel"
+        },
+        {
+          "day": 3,
+          "meal": "cena",
+          "title": "Pescado con brócoli y cebolla + tortilla + sandía",
+          "description": "Cena ligera con vegetales y fruta acuosa.",
+          "exchanges": { "vegetales": 2, "fruta": 1, "cereal": 1, "proteina_magra": 3 },
+          "ingredients": [
+            { "key": "pescado_filete", "name": "Filete de pescado", "grams": 120 },
+            { "key": "tortilla_maiz", "name": "Tortilla de maíz", "grams": 30 },
+            { "key": "brocoli_cocido", "name": "Brócoli cocido", "grams": 92 },
+            { "key": "cebolla", "name": "Cebolla", "grams": 53 },
+            { "key": "sandia", "name": "Sandía", "grams": 180 }
+          ],
+          "procedure": [
+            "Cocina el pescado a la plancha.",
+            "Calienta brócoli y cebolla (vapor o salteado suave).",
+            "Sirve con tortilla y sandía."
+          ],
+          "imageKeyword": "white fish broccoli onions tortilla dinner pastel"
+        }
+      ]
+    };
+
+    const $ = (sel, root=document) => root.querySelector(sel);
+    const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+    const fmt = (n, d=1) => {
+      const x = Number(n);
+      if (!isFinite(x)) return "—";
+      return x.toFixed(d);
+    };
+    const cap = (s) => (s||"").charAt(0).toUpperCase() + (s||"").slice(1);
+    const mealLabel = (m) => ({
+      desayuno: "Desayuno",
+      refaccionAM: "Refacción AM",
+      almuerzo: "Almuerzo",
+      refaccionPM: "Refacción PM",
+      cena: "Cena"
+    }[m] || m);
+
+    function safeText(s){ return (s ?? "").toString(); }
+
+    function calcIngredient(ing, db){
+      const key = ing.key;
+      const grams = Number(ing.grams);
+      const per100 = db?.[key];
+      if (!per100 || !isFinite(grams)) return { kcal: 0, carbs: 0, protein: 0, fat: 0 };
+      const factor = grams / 100;
+      return {
+        kcal: factor * Number(per100.kcal || 0),
+        carbs: factor * Number(per100.carbs_g || 0),
+        protein: factor * Number(per100.protein_g || 0),
+        fat: factor * Number(per100.fat_g || 0)
+      };
+    }
+    function sumMacros(rows){
+      return rows.reduce((acc, r) => {
+        acc.kcal += r.kcal;
+        acc.carbs += r.carbs;
+        acc.protein += r.protein;
+        acc.fat += r.fat;
+        return acc;
+      }, {kcal:0, carbs:0, protein:0, fat:0});
+    }
+
+    function buildRulesTable(rules){
+      const order = ["desayuno","refaccionAM","almuerzo","refaccionPM","cena"];
+      const niceKey = (k) => ({
+        proteina: "Proteína",
+        proteina_magra: "Proteína magra",
+        lacteos_1pct: "Lácteo 1%",
+        fruta: "Fruta",
+        cereal: "Cereal",
+        vegetales: "Vegetales"
+      }[k] || cap(k));
+      const rows = order.map(meal => {
+        const obj = rules[meal] || {};
+        const cells = Object.entries(obj)
+          .map(([k,v]) => `<span class="chip">${niceKey(k)}: <b style="color:var(--text)">${v}</b></span>`)
+          .join(" ");
+        return `
+          <tr>
+            <td class="mono">${mealLabel(meal)}</td>
+            <td>${cells || "—"}</td>
+          </tr>`;
+      }).join("");
+
+      return `
+        <table aria-label="Intercambios por tiempo de comida">
+          <thead>
+            <tr>
+              <th style="width:160px;">Tiempo</th>
+              <th>Intercambios</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>`;
+    }
+
+    function buildExchangeChips(rules){
+      const total = Object.values(rules||{}).reduce((acc, m) => {
+        for (const [k,v] of Object.entries(m||{})) acc[k] = (acc[k]||0) + v;
+        return acc;
+      }, {});
+      const niceKey = (k) => ({
+        proteina: "Proteína",
+        proteina_magra: "Prot. magra",
+        lacteos_1pct: "Lácteo 1%",
+        fruta: "Fruta",
+        cereal: "Cereal",
+        vegetales: "Vegetales"
+      }[k] || k);
+      return Object.entries(total).map(([k,v]) =>
+        `<span class="chip">${niceKey(k)} <b style="color:var(--text)">${v}</b></span>`
+      ).join("");
+    }
+
+    function buildBrandCard(b){
+      const where = (b.where || []).map(x => `<span class="tag">${safeText(x)}</span>`).join("");
+      const ev = (b.evidence || []).slice(0,3).map(e => `• ${safeText(e)}`).join("<br/>");
+      return `
+        <div class="brand-card">
+          <div class="brand-head">
+            <div>
+              <p class="brand-name">${safeText(b.brand)}</p>
+              <p class="brand-cat">${safeText(b.category)}</p>
+            </div>
+            <span class="badge"><strong>GF</strong> 🇬🇹</span>
+          </div>
+          <div class="brand-body">
+            <div class="tagRow">${where || `<span class="tag">—</span>`}</div>
+            <div class="small"><b>Evidencia:</b><br/>${ev || "—"}</div>
+          </div>
+        </div>`;
+    }
+
+    function recipeCard(recipe, idx, db){
+      const keyword = encodeURIComponent(recipe.imageKeyword || recipe.title || "food");
+      const imgUrl = `https://source.unsplash.com/1200x800/?${keyword}`;
+
+      const rows = (recipe.ingredients || []).map(ing => ({ ing, ...calcIngredient(ing, db) }));
+      const tot = sumMacros(rows);
+
+      const ex = recipe.exchanges || {};
+      const exChips = Object.entries(ex).map(([k,v]) => {
+        const label = ({
+          proteina: "Proteína",
+          proteina_magra: "Prot. magra",
+          lacteos_1pct: "Lácteo 1%",
+          fruta: "Fruta",
+          cereal: "Cereal",
+          vegetales: "Vegetales"
+        }[k] || cap(k));
+        return `<span class="chip">${label}: <b style="color:var(--text)">${v}</b></span>`;
+      }).join("");
+
+      const ingList = (recipe.ingredients || [])
+        .map(ing => `<li><b>${safeText(ing.name)}</b> — ${fmt(ing.grams,0)} g/ml</li>`)
+        .join("");
+
+      const steps = (recipe.procedure || [])
+        .map(s => `<li>${safeText(s)}</li>`)
+        .join("");
+
+      const tableRows = rows.map(r => `
+        <tr>
+          <td>${safeText(r.ing.name)}</td>
+          <td class="num mono">${fmt(r.ing.grams,0)}</td>
+          <td class="num">${fmt(r.kcal,1)}</td>
+          <td class="num">${fmt(r.carbs,1)}</td>
+          <td class="num">${fmt(r.protein,1)}</td>
+          <td class="num">${fmt(r.fat,1)}</td>
+        </tr>
+      `).join("");
+
+      const day = recipe.day;
+      const meal = recipe.meal;
+
+      return `
+        <article class="card recipe" id="r-${idx}" data-day="${day}" data-meal="${meal}" data-title="${safeText(recipe.title).toLowerCase()}">
+          <div class="recipe-header">
+            <img src="${imgUrl}" alt="${safeText(recipe.title)}" loading="lazy"
+                 onerror="this.remove(); this.parentElement.style.background='linear-gradient(135deg, rgba(247,221,226,.85), rgba(220,235,250,.85))';" />
+            <div class="overlay"></div>
+            <div class="badgeRow">
+              <span class="badge">Día <strong>${day}</strong></span>
+              <span class="badge"><strong>${mealLabel(meal)}</strong></span>
+            </div>
+            <div class="titleWrap">
+              <h3>${safeText(recipe.title)}</h3>
+              <p>${safeText(recipe.description)}</p>
+            </div>
+          </div>
+
+          <div class="recipe-body">
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:8px 0 10px;">
+              <div class="chips">${exChips || ""}</div>
+              <button class="btn small" onclick="printRecipe(${idx})">🖨️ Imprimir receta</button>
+            </div>
+
+            <details>
+              <summary><span>Ingredientes (gramos/ml)</span><span class="sumHint">ver lista</span></summary>
+              <ul class="list">${ingList || "<li>—</li>"}</ul>
+            </details>
+
+            <details>
+              <summary><span>Procedimiento</span><span class="sumHint">paso a paso</span></summary>
+              <ol class="list">${steps || "<li>—</li>"}</ol>
+            </details>
+
+            <details open>
+              <summary><span>Tabla nutricional por ingrediente</span><span class="sumHint">kcal • CHO • PRO • GRASA</span></summary>
+              <table aria-label="Tabla nutricional por ingrediente">
+                <thead>
+                  <tr>
+                    <th>Ingrediente</th>
+                    <th class="num">g/ml</th>
+                    <th class="num">kcal</th>
+                    <th class="num">CHO (g)</th>
+                    <th class="num">PRO (g)</th>
+                    <th class="num">Grasa (g)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${tableRows}
+                  <tr class="tfoot">
+                    <td><b>TOTAL</b></td>
+                    <td class="num mono">—</td>
+                    <td class="num"><b>${fmt(tot.kcal,1)}</b></td>
+                    <td class="num"><b>${fmt(tot.carbs,1)}</b></td>
+                    <td class="num"><b>${fmt(tot.protein,1)}</b></td>
+                    <td class="num"><b>${fmt(tot.fat,1)}</b></td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="totals-inline">
+                <span class="stat">🔥 kcal: <strong>${fmt(tot.kcal,1)}</strong></span>
+                <span class="stat">🍞 CHO: <strong>${fmt(tot.carbs,1)}</strong> g</span>
+                <span class="stat">🥚 PRO: <strong>${fmt(tot.protein,1)}</strong> g</span>
+                <span class="stat">🥑 Grasa: <strong>${fmt(tot.fat,1)}</strong> g</span>
+              </div>
+            </details>
+          </div>
+        </article>
+      `;
+    }
+
+    function computeDayTotals(recipes, db){
+      const byDay = new Map();
+      for (const r of recipes){
+        const rows = (r.ingredients || []).map(ing => calcIngredient(ing, db));
+        const tot = sumMacros(rows);
+        const d = r.day;
+        if (!byDay.has(d)) byDay.set(d, {kcal:0, carbs:0, protein:0, fat:0});
+        const acc = byDay.get(d);
+        acc.kcal += tot.kcal; acc.carbs += tot.carbs; acc.protein += tot.protein; acc.fat += tot.fat;
+      }
+      return Array.from(byDay.entries()).sort((a,b)=>a[0]-b[0]).map(([day,tot]) => ({day, ...tot}));
+    }
+
+    function renderDayTotals(dayTotals){
+      const el = $("#dayTotals");
+      el.innerHTML = dayTotals.map(d => `
+        <div class="dayCard">
+          <h3>Totales del Día ${d.day}</h3>
+          <div class="stats">
+            <span class="stat">🔥 kcal: <strong>${fmt(d.kcal,1)}</strong></span>
+            <span class="stat">🍞 CHO: <strong>${fmt(d.carbs,1)}</strong> g</span>
+            <span class="stat">🥚 PRO: <strong>${fmt(d.protein,1)}</strong> g</span>
+            <span class="stat">🥑 Grasa: <strong>${fmt(d.fat,1)}</strong> g</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function populateDayFilter(recipes){
+      const days = Array.from(new Set(recipes.map(r => r.day))).sort((a,b)=>a-b);
+      const sel = $("#dayFilter");
+      for (const d of days){
+        const opt = document.createElement("option");
+        opt.value = String(d);
+        opt.textContent = `Día ${d}`;
+        sel.appendChild(opt);
+      }
+    }
+
+    function populateStoreFilter(brands){
+      const stores = new Set();
+      brands.forEach(b => (b.where||[]).forEach(w => stores.add(w)));
+      const arr = Array.from(stores).sort((a,b)=>a.localeCompare(b));
+      const sel = $("#storeFilter");
+      for (const s of arr){
+        const opt = document.createElement("option");
+        opt.value = s;
+        opt.textContent = s;
+        sel.appendChild(opt);
+      }
+    }
+
+    function filterBrands(){
+      const store = $("#storeFilter").value;
+      const brands = Array.isArray(DATA.brandsGT) ? DATA.brandsGT : [];
+      const filtered = brands.filter(b => store === "__all__" ? true : (b.where||[]).includes(store));
+      $("#brandsGrid").innerHTML = filtered.map(buildBrandCard).join("");
+    }
+
+    function filterRecipes(){
+      const day = $("#dayFilter").value;
+      const meal = $("#mealFilter").value;
+      const q = ($("#searchBox").value || "").trim().toLowerCase();
+
+      const cards = $$(".recipe");
+      let shown = 0;
+      for (const c of cards){
+        const cd = c.getAttribute("data-day");
+        const cm = c.getAttribute("data-meal");
+        const ct = c.getAttribute("data-title") || "";
+        const okDay = (day === "__all__") || (cd === day);
+        const okMeal = (meal === "__all__") || (cm === meal);
+        const okQ = !q || ct.includes(q);
+        const show = okDay && okMeal && okQ;
+        c.style.display = show ? "" : "none";
+        if (show) shown++;
+      }
+      $("#countPill").textContent = `Mostrando ${shown} receta(s)`;
+    }
+
+    function toggleExpandAll(){
+      const cards = $$(".recipe").filter(c => c.style.display !== "none");
+      const allDetails = cards.flatMap(c => $$("details", c));
+      const anyClosed = allDetails.some(d => !d.open);
+      allDetails.forEach(d => d.open = anyClosed);
+      $("#expandAllBtn").textContent = anyClosed ? "🧾 Contraer todo" : "🧾 Expandir todo";
+    }
+
+    function applyPalette(){
+      const pal = DATA?.meta?.style?.palette;
+      const font = DATA?.meta?.style?.font;
+      if (Array.isArray(pal) && pal.length >= 5){
+        document.documentElement.style.setProperty("--p1", pal[0]);
+        document.documentElement.style.setProperty("--p2", pal[1]);
+        document.documentElement.style.setProperty("--p3", pal[2]);
+        document.documentElement.style.setProperty("--p4", pal[3]);
+        document.documentElement.style.setProperty("--p5", pal[4]);
+      }
+      if (font) document.documentElement.style.setProperty("--sans", font);
+      if (DATA?.meta?.title) $("#siteTitle").textContent = DATA.meta.title;
+      $("#siteSubtitle").textContent = `${DATA?.meta?.exchangeSystem || "Sistema de intercambios"} • 3 días • ${DATA?.recipes?.length || 0} recetas • Tablas por ingrediente`;
+    }
+
+    function printRecipe(idx){
+      const art = document.getElementById(`r-${idx}`);
+      if (!art) return;
+
+      const title = art.querySelector("h3")?.textContent || "Receta";
+      const desc = art.querySelector(".recipe-header p")?.textContent || "";
+      const badges = art.querySelector(".badgeRow")?.outerHTML || "";
+      const img = art.querySelector(".recipe-header img")?.outerHTML || "";
+      const chips = art.querySelector(".chips")?.innerText || "";
+      const ingredientsHTML = art.querySelectorAll("details")[0]?.querySelector(".list")?.innerHTML || "";
+      const stepsHTML = art.querySelectorAll("details")[1]?.querySelector(".list")?.innerHTML || "";
+      const tableHTML = art.querySelectorAll("details")[2]?.querySelector("table")?.outerHTML || "";
+
+      const html = `
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Imprimir receta</title>
+  <style>
+    body{ font-family: ${getComputedStyle(document.documentElement).getPropertyValue("--sans")}; margin: 18px; color:#111827;}
+    img{ max-width:100%; border-radius: 14px; }
+    .badge{ display:inline-block; padding:6px 10px; border:1px solid #e5e7eb; border-radius:999px; font-size:12px; color:#374151; margin-right:6px; margin-bottom:6px;}
+    .card{ border:1px solid #e5e7eb; border-radius: 16px; overflow:hidden; }
+    .head{ padding: 14px; border-bottom:1px solid #e5e7eb; }
+    .body{ padding: 14px; }
+    h1{ font-size:18px; margin:0 0 6px; }
+    p{ margin:0 0 10px; color:#4b5563; }
+    table{ width:100%; border-collapse: collapse; margin-top: 10px; font-size: 12px;}
+    th,td{ border:1px solid #e5e7eb; padding:8px; text-align:left; vertical-align:top; }
+    th{ background:#f3f4f6; }
+    td.num{ text-align:right; font-variant-numeric: tabular-nums; }
+    .muted{ color:#6b7280; font-size: 12px; }
+    ul,ol{ margin: 6px 0 0; }
+    @media print{ body{ margin:0; } }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="head">
+      ${badges}
+      <h1>${title}</h1>
+      <p>${desc}</p>
+      ${img}
+    </div>
+    <div class="body">
+      <div class="muted"><b>Intercambios:</b> ${chips}</div>
+      <h3 style="margin:12px 0 6px;font-size:14px;">Ingredientes</h3>
+      <ul>${ingredientsHTML}</ul>
+      <h3 style="margin:12px 0 6px;font-size:14px;">Procedimiento</h3>
+      <ol>${stepsHTML}</ol>
+      <h3 style="margin:12px 0 6px;font-size:14px;">Tabla nutricional</h3>
+      ${tableHTML}
+    </div>
+  </div>
+  <script>window.onload=()=>window.print();<\/script>
+</body>
+</html>`;
+
+      const w = window.open("", "_blank", "noopener,noreferrer");
+      if (!w) return;
+      w.document.open();
+      w.document.write(html);
+      w.document.close();
+    }
+    window.printRecipe = printRecipe;
+
+    (function init(){
+      applyPalette();
+
+      $("#printAllBtn").addEventListener("click", () => window.print());
+      $("#resetBtn").addEventListener("click", () => {
+        $("#dayFilter").value = "__all__";
+        $("#mealFilter").value = "__all__";
+        $("#searchBox").value = "";
+        filterRecipes();
+      });
+      $("#expandAllBtn").addEventListener("click", toggleExpandAll);
+
+      const rules = DATA?.meta?.rulesByMeal || {};
+      $("#exchangeChips").innerHTML = buildExchangeChips(rules);
+      $("#rulesTable").innerHTML = buildRulesTable(rules);
+
+      const recipes = Array.isArray(DATA.recipes) ? DATA.recipes : [];
+      const brands = Array.isArray(DATA.brandsGT) ? DATA.brandsGT : [];
+      const db = DATA.nutritionDB_per100g || {};
+
+      populateDayFilter(recipes);
+      $("#dayFilter").addEventListener("change", filterRecipes);
+      $("#mealFilter").addEventListener("change", filterRecipes);
+      $("#searchBox").addEventListener("input", filterRecipes);
+
+      populateStoreFilter(brands);
+      $("#storeFilter").addEventListener("change", filterBrands);
+      filterBrands();
+
+      const dTotals = computeDayTotals(recipes, db);
+      renderDayTotals(dTotals);
+
+      $("#recipesGrid").innerHTML = recipes.map((r, i) => recipeCard(r, i, db)).join("");
+
+      $("#countPill").textContent = `Mostrando ${recipes.length} receta(s)`;
+      filterRecipes();
+    })();
+  </script>
+</body>
+</html>
